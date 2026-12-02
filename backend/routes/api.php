@@ -16,7 +16,7 @@ Route::post('/login', [AuthController::class, 'login'])
 
 Route::middleware(['auth:sanctum', 'throttle:60,1'])
     ->group(function () {
-        
+
         Route::get('/me', [AuthController::class, 'me']);
         Route::post('/logout', [AuthController::class, 'logout']);
         Route::get('/personas', [PersonaController::class, 'index']);
@@ -27,4 +27,12 @@ Route::middleware(['auth:sanctum', 'throttle:60,1'])
             ->whereNumber('id');
         Route::delete('/personas/{id}', [PersonaController::class, 'destroy'])
             ->whereNumber('id');
+        Route::get(
+            '/personas/papelera',
+            [PersonaController::class, 'papelera']
+        );
+        Route::post(
+            '/personas/{id}/restaurar',
+            [PersonaController::class, 'restaurar']
+        )->whereNumber('id');
     });
