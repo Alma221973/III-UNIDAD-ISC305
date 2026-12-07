@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-
 class Perfil extends ModelBase
 {
-    //
+    protected $table = 'perfiles';
+    protected $fillable = ['direccion', 'ocupacion'];
+    public function persona()
+    {
+        return $this->belongsTo(Persona::class, 'persona_id');
+    }
 }
