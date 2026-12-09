@@ -2,15 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
 class Telefono extends ModelBase
 {
     protected $table = 'telefonos';
 
     protected $fillable = ['numero', 'tipo'];
 
-    public function persona(): BelongsTo
+    public function persona()
     {
         return $this->belongsTo(Persona::class, 'persona_id');
     }
